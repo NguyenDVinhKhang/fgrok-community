@@ -1,0 +1,23 @@
+# XGrok Community
+
+A self-hosted developer tunnel for securely testing localhost services. An independent project inspired by ngrok, not affiliated with ngrok or xAI. This is an experimental source-only community edition extracted from XGrok 3.1.0, with tightened network defaults.
+
+## Features
+- Node.js standard-library implementation (zero npm runtime dependencies).
+- Multiplexed tunnels, HTTP/1.1, HTTP/2, gRPC, TCP and WebSocket forwarding.
+- Local inspector and traffic policies; self-hosted edge and optional third-party relays.
+- MIT-licensed source and regression tests.
+
+## Try locally
+Requires Node.js 22.5+ (Node 26 recommended).
+    node bin/xgrok.js --help
+    npm test
+For local-only development start a test service on port 3000, then:
+    node bin/xgrok.js http 3000 --standalone --domain app.xgrok.local
+Use the displayed endpoint and Host header; keep the inspector local.
+
+## Security
+The edge and administration listeners default to loopback. Non-loopback edge listeners require authentication; non-loopback admin listeners require an explicit token. SSH relays require pre-verified host keys in the user's known_hosts; no automatic acceptance. Remote TLS certificate verification is enabled; localhost development may use self-signed certificates. Do not expose an inspector, private files, or production systems without a separate security review and strong policies. A public relay is a separate third-party service: review its terms and never share secrets through it. This source release does not bundle certificates, logs, configs from real deployments or executables. The community edition is not a security audit or production certification.
+
+## License
+MIT (see LICENSE).

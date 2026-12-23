@@ -1,0 +1,103 @@
+version: "3"
+authtoken: "REPLACE_WITH_RANDOM_SECRET"
+server_addr: "127.0.0.1:4443"
+web_addr: "127.0.0.1:4040"
+console_ui: true
+log_level: "info"
+
+event_destinations:
+  - type: webhook
+    url: "http://127.0.0.1:9999/logs"
+    events: ["tunnel_open", "policy_deny", "http_5xx"]
+
+geo_cidr_map:
+  VN:
+    - "14.160.0.0/11"
+    - "113.160.0.0/11"
+
+endpoints:
+  - name: api-gateway
+    url: https://api.xgrok.local
+    upstream:
+      url: "http://127.0.0.1:3000"
+    pooling_enabled: true
+    pool_strategy: round-robin
+    host_header: rewrite
+    traffic_policy:
+      on_http_request:
+        - expressions:
+            - "req.path.startsWith('/auth/')"
+          actions:
+            - type: forward-internal
+              config:
+                url: https://auth.internal
+        - expressions:
+            - "req.path.startsWith('/webhook/svix')"
+          actions:
+            - type: verify-webhook
+              config:
+                provider: svix
+                secret: "REPLACE_WITH_RANDOM_SECRET"
+        - expressions:
+            - "req.path.startsWith('/webhook/shopify')"
+          actions:
+            - type: verify-webhook
+              config:
+                provider: shopify
+                secret: "REPLACE_WITH_RANDOM_SECRET"
+        - actions:
+            - type: rate-limit
+              config:
+                capacity: 120
+                rate: 60s
+            - type: circuit-breaker
+              config:
+                error_threshold: 0.5
+                min_requests: 5
+                reset_timeout_ms: 15000
+      on_http_response:
+        - actions:
+            - type: add-headers
+              config:
+                headers:
+                  X-Powered-By: "xgrok-edge-3.1"
+            - type: compress-response
+              config:
+                algorithms: ["br", "gzip"]
+                min_bytes: 256
+
+  - name: grpc-service
+    url: https://grpc.xgrok.local
+    upstream:
+      url: "h2c://127.0.0.1:50051"
+      protocol: http2
+
+  - name: auth-internal
+    url: https://auth.internal
+    upstream:
+      url: "http://127.0.0.1:3001"
+    pooling_enabled: true
+
+  - name: static-docs
+    url: https://docs.xgrok.local
+    upstream:
+      url: "file:///D:/Downloads/CloneGehihi/xgrok"
+
+  - name: ssh-bastion
+    url: tcp://0.0.0.0:22222
+    upstream:
+      url: "127.0.0.1:22"
+    traffic_policy:
+      on_tcp_connect:
+        - actions:
+            - type: restrict-ips
+              config:
+                allow:
+                  - "127.0.0.1/32"
+                  - "10.0.0.0/8"
+
+  - name: vault-tls-passthrough
+    url: tls://vault.xgrok.local
+    terminate_at: upstream
+    upstream:
+      url: "127.0.0.1:8444"

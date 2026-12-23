@@ -1,0 +1,26 @@
+# Build artifacts & standalone binaries
+dist/
+node_modules/
+*.exe
+*.log
+.env
+
+# Benchmark temporary databases, large payloads, generated certs & PaperMC world/jar files
+bench_realworld/**/*.db
+bench_realworld/**/*.db-shm
+bench_realworld/**/*.db-wal
+bench_realworld/**/*.bin
+bench_realworld/**/*.bin.sha256
+bench_realworld/**/*.jar
+bench_realworld/**/*.key
+bench_realworld/**/*.crt
+bench_realworld/**/certs*/
+bench_realworld/**/*_certs/
+bench_realworld/**/edge_certs/
+bench_realworld/**/keys.json
+bench_realworld/minecraft_50p/paper/
+bench_realworld/minecraft_50p/result_*.json
+bench_realworld/wan_soak/result_*.json
+bench_realworld/wan_soak/*_agent.yml
+bench_realworld/wan_soak/*.db*
+bench_realworld/vps_arm64/result_*.json

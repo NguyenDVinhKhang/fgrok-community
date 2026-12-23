@@ -1,0 +1,23 @@
+{
+  "name": "xgrok-community",
+  "version": "3.1.1",
+  "private": true,
+  "description": "Self-hosted developer tunnel with multiplexing, HTTP/TCP routing and local inspection.",
+  "main": "src/index.js",
+  "bin": {
+    "xgrok": "./bin/xgrok.js",
+    "xgrokd": "./bin/xgrokd.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start:server": "node ./bin/xgrokd.js",
+    "start:agent": "node ./bin/xgrok.js",
+    "diag": "node ./bin/xgrok.js diag",
+    "build:binary": "node ./scripts/build-sea.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {},
+  "license": "MIT"
+}
