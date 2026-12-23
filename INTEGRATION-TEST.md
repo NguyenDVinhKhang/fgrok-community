@@ -1,6 +1,6 @@
-# Local integration test: XGrok Community × AgroScan
+# Local integration test: FGrok Community × AgroScan
 
-**Result:** PASS (XGrok Community v3.1.1; 2026-12-23; Windows; Node.js 26.15.0 / Python 3.14.4).
+**Result:** PASS (v3.1.1, tested under the former XGrok Community brand; 2026-12-23; Windows; Node.js 26.15.0 / Python 3.14.4).
 
 This is a reproducible **isolated API integration smoke test** against the actual AgroScan Qwen-VL HTTP handlers. It demonstrates local development interoperability, not production deployment, independent community adoption, a public Internet tunnel, or AI inference performance.
 

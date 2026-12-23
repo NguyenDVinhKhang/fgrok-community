@@ -1,12 +1,14 @@
 {
-  "name": "xgrok-community",
+  "name": "fgrok-community",
   "version": "3.1.1",
   "private": true,
-  "description": "Self-hosted developer tunnel with multiplexing, HTTP/TCP routing and local inspection.",
+  "description": "FGrok Community: self-hosted developer tunnel with multiplexing, HTTP/TCP routing and local inspection.",
   "main": "src/index.js",
   "bin": {
     "xgrok": "./bin/xgrok.js",
-    "xgrokd": "./bin/xgrokd.js"
+    "xgrokd": "./bin/xgrokd.js",
+    "fgrok": "./bin/xgrok.js",
+    "fgrokd": "./bin/xgrokd.js"
   },
   "scripts": {
     "test": "node --test test/*.test.js",

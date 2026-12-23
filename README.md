@@ -1,6 +1,6 @@
-# XGrok Community
+# FGrok Community
 
-A self-hosted developer tunnel for securely testing localhost services. An independent project inspired by ngrok, not affiliated with ngrok or xAI. This is an experimental source-only community edition extracted from XGrok 3.1.0, with tightened network defaults.
+A self-hosted developer tunnel for securely testing localhost services. An independent project inspired by ngrok, not affiliated with ngrok or xAI. Formerly XGrok Community, this is an experimental source-only community edition extracted from the XGrok 3.1.0 codebase, with tightened network defaults.
 
 ## Features
 - Node.js standard-library implementation (zero npm runtime dependencies).
@@ -15,6 +15,8 @@ Requires Node.js 22.5+ (Node 26 recommended).
 For local-only development start a test service on port 3000, then:
     node bin/xgrok.js http 3000 --standalone --domain app.xgrok.local
 Use the displayed endpoint and Host header; keep the inspector local.
+
+The public brand is FGrok Community. The existing source entrypoints `xgrok.js` and `xgrokd.js`, CLI output, the `*.xgrok.local` development domain, and internal protocol identifiers remain unchanged for compatibility. If the package is installed locally or linked via npm, `fgrok` and `fgrokd` are aliases of the existing commands `xgrok` and `xgrokd` respectively. No npm registry release is implied.
 
 ## Security
 The edge and administration listeners default to loopback. Non-loopback edge listeners require authentication; non-loopback admin listeners require an explicit token. SSH relays require pre-verified host keys in the user's known_hosts; no automatic acceptance. Remote TLS certificate verification is enabled; localhost development may use self-signed certificates. Do not expose an inspector, private files, or production systems without a separate security review and strong policies. A public relay is a separate third-party service: review its terms and never share secrets through it. This source release does not bundle certificates, logs, configs from real deployments or executables. The community edition is not a security audit or production certification.
