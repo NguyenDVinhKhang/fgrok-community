@@ -26,3 +26,5 @@ MIT (see LICENSE).
 
 ## Development integration evidence
 See [the isolated AgroScan integration smoke test](INTEGRATION-TEST.md) for 30 forwarded requests and six paired API checks. This is an internal test, not external adoption.
+
+See [the focused local-first MVP roadmap](MVP-ROADMAP.md) and comparison with ngrok Free.
