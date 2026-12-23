@@ -26,8 +26,12 @@ Use the displayed endpoint and Host header; keep the inspector local.
 
 The public brand is FGrok Community. The existing source entrypoints `xgrok.js` and `xgrokd.js`, legacy protocol output, the `*.xgrok.local` development domain, and internal protocol identifiers remain unchanged for compatibility. If the package is installed locally or linked via npm, `fgrok` and `fgrokd` are aliases of the existing commands `xgrok` and `xgrokd` respectively. No npm registry release is implied.
 
+For a complete five-minute local start, inspection, replay and cleanup, see [QUICKSTART.md](QUICKSTART.md).
+
 ## Security
 The edge and administration listeners default to loopback. Non-loopback edge listeners require authentication; non-loopback admin listeners require an explicit token. SSH relays require pre-verified host keys in the user's known_hosts; no automatic acceptance. Remote TLS certificate verification is enabled; localhost development may use self-signed certificates. Do not expose an inspector, private files, or production systems without a separate security review and strong policies. A public relay is a separate third-party service: review its terms and never share secrets through it. The source repository contains no real deployment certificates, logs, configuration or executables. The optional Windows Portable release bundles the Node.js runtime and includes its license notices. The community edition is not a security audit or production certification.
+
+See [SECURITY.md](SECURITY.md) for reporting security issues and [CONTRIBUTING.md](CONTRIBUTING.md) for contribution instructions.
 
 ## License
 MIT (see LICENSE).

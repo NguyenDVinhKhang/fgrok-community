@@ -1,0 +1,3 @@
+version: "3"
+console_ui: false
+web_addr: "127.0.0.1:4040"
