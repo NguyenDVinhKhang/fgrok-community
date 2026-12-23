@@ -183,25 +183,25 @@ async function adminApiRequest(adminAddr, method, apiPath, bodyObj = null, admin
 }
 
 function printHelp() {
-  console.log(`xgrok v3.1.0 — Full Self-Hosted & Zero-VPS Free ngrok Alternative (HTTP/2 + gRPC + SSE + TLS SNI)
+  console.log(`FGrok Community v3.1.1 - self-hosted developer tunnels (HTTP/2 + gRPC + SSE + TLS SNI)
 
 Usage:
-  xgrok http <port|url|file://dir> [flags]    Expose HTTP/HTTPS, HTTP/2/gRPC, WebSocket, SSE, or static files
-  xgrok tcp <port|host:port> [flags]          Expose raw TCP port (SSH, DB, game server)
-  xgrok tls <port|host:port> [flags]          Expose TLS passthrough via SNI (zero-termination)
-  xgrok start [<names...>] [--all]            Start endpoints from xgrok.yml (v2/v3 schema)
-  xgrok server [flags]                        Start self-hosted Cloud Edge Server (xgrokd)
-  xgrok build-binary [--output <path>] [--executable <node-bin>]
-                                              Compile standalone single-file executable (xgrok.exe / ELF)
-  xgrok config <init|check|add-authtoken|add-server>
-  xgrok token <create|list|revoke>            Manage Edge auth tokens via Admin API
-  xgrok domain <reserve|list>                 Manage reserved custom domains
-  xgrok tcp-addr <reserve|list>               Manage reserved fixed TCP ports
-  xgrok diag                                  Run end-to-end self-diagnostic suite
+  fgrok http <port|url|file://dir> [flags]    Expose HTTP/HTTPS, HTTP/2/gRPC, WebSocket, SSE, or static files
+  fgrok tcp <port|host:port> [flags]          Expose raw TCP port (SSH, DB, game server)
+  fgrok tls <port|host:port> [flags]          Expose TLS passthrough via SNI (zero-termination)
+  fgrok start [<names...>] [--all]            Start endpoints from xgrok.yml (v2/v3 schema)
+  fgrok server [flags]                        Start self-hosted Cloud Edge Server (xgrokd)
+  fgrok build-binary [--output <path>] [--executable <node-bin>]
+                                              Compile standalone executable from source (requires Node.js build toolchain)
+  fgrok config <init|check|add-authtoken|add-server>
+  fgrok token <create|list|revoke>            Manage Edge auth tokens via Admin API
+  fgrok domain <reserve|list>                 Manage reserved custom domains
+  fgrok tcp-addr <reserve|list>               Manage reserved fixed TCP ports
+  fgrok diag                                  Run end-to-end self-diagnostic suite
 
 Key Agent Flags:
   --standalone                   Run embedded Edge Server + Agent in 1 process (instant local)
-  --public                       Zero-VPS public HTTPS URL via free SSH/cloudflared relay
+  --public                       Optional public HTTPS URL via third-party SSH/cloudflared relay
   --provider <name>              localhost.run (default) | pinggy | serveo | cloudflared | custom-ssh
   --server-addr <host:port>      Self-hosted xgrokd control endpoint (default 127.0.0.1:4443)
   --authtoken <token>            Auth token for xgrokd
