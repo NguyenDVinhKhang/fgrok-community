@@ -21,3 +21,6 @@ The edge and administration listeners default to loopback. Non-loopback edge lis
 
 ## License
 MIT (see LICENSE).
+
+## Development integration evidence
+See [the isolated AgroScan integration smoke test](INTEGRATION-TEST.md) for 30 forwarded requests and six paired API checks. This is an internal test, not external adoption.
